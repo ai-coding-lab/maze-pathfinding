@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>迷路探索アルゴリズム</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>迷路探索アルゴリズム</h1>
+        </header>
+
+        <main class="maze-container">
+            <div class="maze-panel" id="panel-left">
+                <div class="panel-header">
+                    <select class="algorithm-select" id="algo-left">
+                        <option value="bfs">BFS（幅優先探索）</option>
+                        <option value="dfs">DFS（深さ優先探索）</option>
+                        <option value="astar" selected>A*（エースター）</option>
+                    </select>
+                </div>
+                <div class="maze-wrapper">
+                    <canvas id="canvas-left"></canvas>
+                </div>
+                <div class="stats" id="stats-left">
+                    <div class="stat-item">
+                        <span class="stat-label">訪問</span>
+                        <span class="stat-value" id="visited-left">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">経路長</span>
+                        <span class="stat-value" id="path-left">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">時間</span>
+                        <span class="stat-value" id="time-left">-</span>
+                    </div>
+                    <div class="stat-item status" id="status-left"></div>
+                </div>
+            </div>
+
+            <div class="maze-panel" id="panel-right">
+                <div class="panel-header">
+                    <select class="algorithm-select" id="algo-right">
+                        <option value="bfs" selected>BFS（幅優先探索）</option>
+                        <option value="dfs">DFS（深さ優先探索）</option>
+                        <option value="astar">A*（エースター）</option>
+                    </select>
+                </div>
+                <div class="maze-wrapper">
+                    <canvas id="canvas-right"></canvas>
+                </div>
+                <div class="stats" id="stats-right">
+                    <div class="stat-item">
+                        <span class="stat-label">訪問</span>
+                        <span class="stat-value" id="visited-right">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">経路長</span>
+                        <span class="stat-value" id="path-right">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">時間</span>
+                        <span class="stat-value" id="time-right">-</span>
+                    </div>
+                    <div class="stat-item status" id="status-right"></div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="controls">
+            <div class="control-row">
+                <div class="speed-control">
+                    <label for="speed">速度</label>
+                    <input type="range" id="speed" min="1" max="100" value="50">
+                </div>
+            </div>
+            <div class="control-row buttons">
+                <button id="btn-start" class="btn btn-primary">▶ スタート</button>
+                <button id="btn-reset" class="btn btn-secondary">↺ リセット</button>
+                <button id="btn-generate" class="btn btn-secondary">🎲 生成</button>
+                <button id="btn-clear" class="btn btn-secondary">🗑 クリア</button>
+            </div>
+            <div class="control-row hint">
+                <span>クリックで壁を配置/削除</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="maze.js"></script>
+    <script src="algorithms.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
